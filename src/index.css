@@ -1,0 +1,313 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --toolbar-height: 56px;
+  --trash-height: 80px;
+  --radius: 6px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Text */
+  --color-text: #1e293b;
+  --color-text-muted: rgba(0, 0, 0, 0.3);
+  --color-text-on-primary: #fff;
+
+  /* Surfaces */
+  --color-surface: #fff;
+  --color-surface-translucent: rgba(255, 255, 255, 0.92);
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-muted: #cbd5e1;
+  --color-border-strong: #94a3b8;
+  --color-border-accent: #475569;
+
+  /* Primary (blue) */
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-primary-active: #1d4ed8;
+
+  /* Danger (red) */
+  --color-danger: #dc2626;
+  --color-danger-vivid: #ef4444;
+  --color-danger-005: rgba(239, 68, 68, 0.05);
+  --color-danger-015: rgba(239, 68, 68, 0.15);
+  --color-danger-030: rgba(239, 68, 68, 0.3);
+  --color-danger-035: rgba(239, 68, 68, 0.35);
+
+  /* Shadows */
+  --color-shadow-light: rgba(0, 0, 0, 0.08);
+  --color-shadow: rgba(0, 0, 0, 0.12);
+  --color-shadow-strong: rgba(0, 0, 0, 0.2);
+  --color-overlay: rgba(0, 0, 0, 0.2);
+
+  --shadow-note: 0 2px 8px var(--color-shadow), 0 1px 3px var(--color-shadow-light);
+  --shadow-note-drag: 0 12px 28px var(--color-shadow-strong),
+    0 4px 10px var(--color-shadow);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ───── Board ───── */
+
+.board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+
+/* ───── Toolbar ───── */
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--color-surface-translucent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--color-shadow-light);
+}
+
+.toolbar__add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toolbar__add-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.toolbar__add-btn:active {
+  background: var(--color-primary-active);
+}
+
+.toolbar__color-picker {
+  position: relative;
+}
+
+.toolbar__color-toggle {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-border-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.toolbar__color-toggle:hover {
+  border-color: var(--color-border-strong);
+  transform: scale(1.1);
+}
+
+.toolbar__color-palette {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+.toolbar__color-swatch {
+  width: 28px;
+  height: 28px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.toolbar__color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.toolbar__color-swatch--active {
+  border-color: var(--color-border-accent);
+}
+
+/* ───── Note ───── */
+
+.note {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-note);
+  transition: box-shadow 0.2s;
+  user-select: none;
+  touch-action: none;
+}
+
+.note:hover {
+  box-shadow: var(--shadow-note-drag);
+}
+
+.note__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.note__header:active {
+  cursor: grabbing;
+}
+
+.note__drag-hint {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  letter-spacing: 2px;
+}
+
+.note__body {
+  flex: 1;
+  padding: 10px 12px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.note__text {
+  width: 100%;
+  height: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.note__placeholder {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.note__textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.note__resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.note__resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--color-overlay);
+  border-bottom: 2px solid var(--color-overlay);
+}
+
+/* ───── Trash Zone ───── */
+
+.trash-zone {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--trash-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.25s, transform 0.25s;
+  background: linear-gradient(
+    to bottom,
+    var(--color-danger-005),
+    var(--color-danger-015)
+  );
+  border-top: 2px dashed var(--color-danger-030);
+  color: var(--color-danger);
+}
+
+.trash-zone--active {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.trash-zone--hovered {
+  background: linear-gradient(
+    to bottom,
+    var(--color-danger-015),
+    var(--color-danger-035)
+  );
+  border-top-color: var(--color-danger-vivid);
+}
+
+.trash-zone__icon {
+  display: flex;
+  align-items: center;
+}
+
+.trash-zone__label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
