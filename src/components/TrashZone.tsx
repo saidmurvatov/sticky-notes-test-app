@@ -1,14 +1,9 @@
-import { memo } from "react";
-
 interface TrashZoneProps {
   isActive: boolean;
   isHovered: boolean;
 }
 
-export const TrashZone = memo(function TrashZone({
-  isActive,
-  isHovered,
-}: TrashZoneProps) {
+export function TrashZone({ isActive, isHovered }: TrashZoneProps) {
   let className = "trash-zone";
   if (isActive) className += " trash-zone--active";
   if (isHovered) className += " trash-zone--hovered";
@@ -20,4 +15,4 @@ export const TrashZone = memo(function TrashZone({
       </span>
     </div>
   );
-});
+}

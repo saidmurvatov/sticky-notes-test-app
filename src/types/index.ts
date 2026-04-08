@@ -24,9 +24,3 @@ export type NoteColor =
   | "green"
   | "purple"
   | "orange";
-
-export interface DragState {
-  isDragging: boolean;
-  startPointer: Position;
-  startPosition: Position;
-}

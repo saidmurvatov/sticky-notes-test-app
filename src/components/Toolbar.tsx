@@ -1,23 +1,6 @@
-import { memo, useCallback, useState } from "react";
+import { useState } from "react";
 import type { NoteColor } from "../types";
-
-const COLORS: NoteColor[] = [
-  "yellow",
-  "pink",
-  "blue",
-  "green",
-  "purple",
-  "orange",
-];
-
-const COLOR_VALUES: Record<NoteColor, string> = {
-  yellow: "#fef3c7",
-  pink: "#fce7f3",
-  blue: "#dbeafe",
-  green: "#d1fae5",
-  purple: "#e9d5ff",
-  orange: "#fed7aa",
-};
+import { NOTE_COLOR_LIST, NOTE_PALETTE } from "../constants";
 
 interface ToolbarProps {
   selectedColor: NoteColor;
@@ -25,20 +8,13 @@ interface ToolbarProps {
   onAddNote: () => void;
 }
 
-export const Toolbar = memo(function Toolbar({
-  selectedColor,
-  onColorChange,
-  onAddNote,
-}: ToolbarProps) {
+export function Toolbar({ selectedColor, onColorChange, onAddNote }: ToolbarProps) {
   const [expanded, setExpanded] = useState(false);
 
-  const handleColorClick = useCallback(
-    (color: NoteColor) => {
-      onColorChange(color);
-      setExpanded(false);
-    },
-    [onColorChange],
-  );
+  const handleColorClick = (color: NoteColor) => {
+    onColorChange(color);
+    setExpanded(false);
+  };
 
   return (
     <div className="toolbar">
@@ -54,17 +30,17 @@ export const Toolbar = memo(function Toolbar({
       <div className="toolbar__color-picker">
         <button
           className="toolbar__color-toggle"
-          style={{ backgroundColor: COLOR_VALUES[selectedColor] }}
+          style={{ backgroundColor: NOTE_PALETTE[selectedColor].bg }}
           onClick={() => setExpanded((v) => !v)}
           title="Choose color"
         />
         {expanded && (
           <div className="toolbar__color-palette">
-            {COLORS.map((color) => (
+            {NOTE_COLOR_LIST.map((color) => (
               <button
                 key={color}
                 className={`toolbar__color-swatch${color === selectedColor ? " toolbar__color-swatch--active" : ""}`}
-                style={{ backgroundColor: COLOR_VALUES[color] }}
+                style={{ backgroundColor: NOTE_PALETTE[color].bg }}
                 onClick={() => handleColorClick(color)}
                 title={color}
               />
@@ -74,4 +50,4 @@ export const Toolbar = memo(function Toolbar({
       </div>
     </div>
   );
-});
+}
